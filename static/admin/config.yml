@@ -63,7 +63,7 @@ collections:
             summary: "{{name}} ({{status}})"
             fields:
               - { name: name, label: Manufacturer, widget: string }
-              - { name: status, label: Status, widget: select, options: [draft, published], default: draft, hint: "Publish after confirming field experience with the equipment." }
+              - { name: status, label: Status, widget: select, options: [hidden, draft, published], default: draft, hint: "Publish after confirming field experience with the equipment." }
               - { name: featured, label: Show on the homepage, widget: boolean, default: false, required: false }
               - { name: designation, label: Exact partner designation, widget: string, required: false }
               - { name: designationConfirmed, label: Designation confirmed in the partner account, widget: boolean, default: false, required: false }
@@ -97,6 +97,19 @@ collections:
               - { name: alt, label: Describe the photo for people who can't see it, widget: string, required: false }
               - { name: kind, label: Where the picture comes from, widget: select, options: [{ label: BNS job, value: bns }, { label: Licensed stock photo, value: stock }, { label: Illustration or AI image, value: illustrative }], default: bns, hint: "Stock and illustrative pictures are labeled on the site." }
               - { name: approved, label: "Approved: rights confirmed, client agreed, no sensitive details", widget: boolean, default: false, required: false }
+          - name: heroSlides
+            label: First screen slider
+            label_singular: Slide
+            widget: list
+            required: false
+            max: 14
+            summary: "{{label}}"
+            fields:
+              - { name: label, label: Short label, widget: string }
+              - { name: src, label: "Photo, close to square", widget: image }
+              - { name: alt, label: Describe the photo for people who can't see it, widget: string }
+              - { name: kind, label: Where the picture comes from, widget: select, options: [{ label: BNS job, value: bns }, { label: Licensed stock photo, value: stock }, { label: Illustration or AI image, value: illustrative }], default: bns }
+              - { name: approved, label: "Approved: rights confirmed, client agreed", widget: boolean, default: false, required: false }
           - name: beforeAfter
             label: Rack before and after
             widget: object
