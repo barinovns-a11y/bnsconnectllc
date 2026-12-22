@@ -1,8 +1,9 @@
 // Receives both forms and emails them through Resend (https://resend.com).
 // Vercel environment variables:
-//   RESEND_API_KEY  required
-//   INQUIRY_FROM    required, e.g. "BNS Connect website <website@bnsconnectllc.com>" (domain verified in Resend)
-//   INQUIRY_TO      optional, defaults to info@bnsconnectllc.com
+//   RESEND_API_KEY       added by the Resend integration
+//   RESEND_EMAIL_DOMAIN  added by the Resend integration; mail is sent from website@<domain>
+//   INQUIRY_FROM         optional, replaces that sender, e.g. "BNS Connect <website@bnsconnectllc.com>"
+//   INQUIRY_TO           optional, defaults to info@bnsconnectllc.com
 const KINDS = {
   quote: { required: ['name', 'email', 'location', 'service', 'message'], fields: ['name', 'email', 'phone', 'company', 'location', 'service', 'message'], file: 'photos', ext: /\.(jpe?g|png|webp|heic)$/i, max: 5, back: '/request-a-quote/' },
   bid: { required: ['company', 'name', 'email', 'location', 'message'], fields: ['company', 'name', 'email', 'phone', 'location', 'due', 'pricing', 'planlink', 'message'], file: 'plans', ext: /\.(pdf|png|jpe?g|zip)$/i, max: 10, back: '/send-plans/' }
@@ -41,7 +42,8 @@ export async function POST(request) {
   else if (files.reduce((n, f) => n + f.size, 0) > MAX_BYTES) fields[k.file] = 'These files are over 4 MB in total.';
   if (Object.keys(fields).length) return reply(422, { error: 'fields', fields });
 
-  const { RESEND_API_KEY, INQUIRY_FROM, INQUIRY_TO = 'info@bnsconnectllc.com' } = process.env;
+  const { RESEND_API_KEY, RESEND_EMAIL_DOMAIN, INQUIRY_TO = 'info@bnsconnectllc.com' } = process.env;
+  const INQUIRY_FROM = process.env.INQUIRY_FROM || (RESEND_EMAIL_DOMAIN && `BNS Connect website <website@${RESEND_EMAIL_DOMAIN}>`);
   if (!RESEND_API_KEY || !INQUIRY_FROM) { console.error('inquiry: email is not configured'); return reply(503, { error: 'config' }); }
 
   const ref = 'BNS-' + crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase();
