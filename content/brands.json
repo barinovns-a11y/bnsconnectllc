@@ -1,0 +1,81 @@
+{
+  "brands": [
+    {
+      "name": "Panduit",
+      "featured": true,
+      "status": "published",
+      "designation": "",
+      "designationConfirmed": false,
+      "artwork": "",
+      "artworkApproved": false,
+      "copy": "Structured cabling with a 25-year system warranty available on qualifying installations.",
+      "link": "/services/structured-cabling-certification/",
+      "linkLabel": "See structured cabling",
+      "services": [
+        { "service": "structured-cabling-certification", "work": "Cable, jacks, patch panels and connectivity: installed, terminated and labeled." },
+        { "service": "network-racks-mdf-idf", "work": "Patch panels, connectivity and cable management in racks and cabinets." }
+      ]
+    },
+    {
+      "name": "Ubiquiti",
+      "featured": true,
+      "status": "published",
+      "designation": "",
+      "designationConfirmed": false,
+      "artwork": "",
+      "artworkApproved": false,
+      "copy": "UniFi Wi-Fi, switching and video surveillance for homes and commercial properties.",
+      "link": "/services/wifi-access-points-rf-surveys/",
+      "linkLabel": "See Wi-Fi services",
+      "services": [
+        { "service": "wifi-access-points-rf-surveys", "work": "UniFi access points and switching: cabled, mounted and checked." },
+        { "service": "security-cameras", "work": "UniFi Protect cameras and recorders: cabled, mounted and set up for viewing." }
+      ]
+    },
+    {
+      "name": "Aiphone",
+      "featured": false,
+      "status": "draft",
+      "designation": "",
+      "designationConfirmed": false,
+      "artwork": "",
+      "artworkApproved": false,
+      "copy": "",
+      "link": "",
+      "linkLabel": "",
+      "services": [
+        { "service": "access-control-video-intercom", "work": "Video intercom stations: cabling, mounting and termination." }
+      ]
+    },
+    {
+      "name": "Brivo",
+      "featured": false,
+      "status": "draft",
+      "designation": "",
+      "designationConfirmed": false,
+      "artwork": "",
+      "artworkApproved": false,
+      "copy": "",
+      "link": "",
+      "linkLabel": "",
+      "services": [
+        { "service": "access-control-video-intercom", "work": "Access-control infrastructure: controller and door-device cabling." }
+      ]
+    },
+    {
+      "name": "HID",
+      "featured": false,
+      "status": "draft",
+      "designation": "",
+      "designationConfirmed": false,
+      "artwork": "",
+      "artworkApproved": false,
+      "copy": "",
+      "link": "",
+      "linkLabel": "",
+      "services": [
+        { "service": "access-control-video-intercom", "work": "Reader wiring, mounting and termination." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+    "slots":  [
+                  {
+                      "id":  "hero",
+                      "shot":  "Technician terminating a patch panel, or a finished rack. The original file, 2400 px wide or more.",
+                      "src":  "/uploads/fiber-housing-lc.jpg",
+                      "alt":  "Open fiber housing: colored fibers coiled on a routing guide and terminated in three blue LC connectors",
+                      "kind":  "bns",
+                      "approved":  true
+                  },
+                  {
+                      "id":  "security-cameras",
+                      "shot":  "Installed camera with the area it covers visible behind it: entrance, parking or loading dock.",
+                      "src":  "",
+                      "alt":  "",
+                      "kind":  "bns",
+                      "approved":  false
+                  },
+                  {
+                      "id":  "access-control-video-intercom",
+                      "shot":  "Reader or intercom station mounted beside a finished door. No visible codes.",
+                      "src":  "",
+                      "alt":  "",
+                      "kind":  "bns",
+                      "approved":  false
+                  },
+                  {
+                      "id":  "wifi-access-points-rf-surveys",
+                      "shot":  "Access point mounted on a ceiling or patio, with the room in view.",
+                      "src":  "",
+                      "alt":  "",
+                      "kind":  "bns",
+                      "approved":  false
+                  },
+                  {
+                      "id":  "structured-cabling-certification",
+                      "shot":  "Labeled patch panel or cable bundle on J-hooks before the ceiling closes.",
+                      "src":  "",
+                      "alt":  "",
+                      "kind":  "bns",
+                      "approved":  false
+                  },
+                  {
+                      "id":  "fiber-optic-installation-splicing-testing",
+                      "shot":  "Close-up of a splice tray or fiber enclosure after splicing.",
+                      "src":  "",
+                      "alt":  "",
+                      "kind":  "bns",
+                      "approved":  false
+                  },
+                  {
+                      "id":  "fiber-optic-installation-splicing-testing-page",
+                      "shot":  "Close-up of BNS fiber work for the top of the fiber page.",
+                      "src":  "/uploads/fiber-housing-detail.jpg",
+                      "alt":  "Colored fibers coiled on a routing guide and terminated in three blue LC connectors",
+                      "kind":  "bns",
+                      "approved":  true
+                  },
+                  {
+                      "id":  "network-racks-mdf-idf",
+                      "shot":  "Finished wall-mounted rack, front view, labels readable. No IP addresses.",
+                      "src":  "",
+                      "alt":  "",
+                      "kind":  "bns",
+                      "approved":  false
+                  },
+                  {
+                      "id":  "about",
+                      "shot":  "Owner on a job site, working.",
+                      "src":  "",
+                      "alt":  "",
+                      "kind":  "bns",
+                      "approved":  false
+                  }
+              ],
+    "beforeAfter":  {
+                        "before":  "",
+                        "after":  "",
+                        "caption":  "",
+                        "approved":  false
+                    }
+}

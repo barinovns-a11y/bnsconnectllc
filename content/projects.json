@@ -1,0 +1,64 @@
+{
+  "projects": [
+    {
+      "slug": "retail-buildout-aventura",
+      "title": "Retail buildout, Aventura",
+      "status": "draft",
+      "clientCredit": "",
+      "clientCreditApproved": false,
+      "service": "structured-cabling-certification",
+      "summary": "Cabling work across 53 lines, with as-built documentation and a cable schedule.",
+      "need": "A retail space under construction needed its low-voltage lines cabled and documented.",
+      "role": "Cabling contractor for the low-voltage scope.",
+      "work": ["Cabling work across 53 lines"],
+      "handover": ["As-built documentation", "Cable schedule"],
+      "photos": [],
+      "ownerNotes": "Confirm that BNS completed this job, the final line count, the dates and who held the permit."
+    },
+    {
+      "slug": "automotive-facility-hollywood",
+      "title": "Automotive facility, Hollywood",
+      "status": "draft",
+      "clientCredit": "",
+      "clientCreditApproved": false,
+      "service": "security-cameras",
+      "summary": "Network, camera and Wi-Fi work coordinated as one scope.",
+      "need": "An automotive facility needed its network, cameras and Wi-Fi planned together.",
+      "role": "Low-voltage contractor for the coordinated network, camera and Wi-Fi scope.",
+      "work": ["Network cabling", "Camera scope", "Wi-Fi scope"],
+      "handover": [],
+      "photos": [],
+      "ownerNotes": "Add final installed quantities only after checking them against the closeout. List what was actually handed over."
+    },
+    {
+      "slug": "large-format-retail-west-palm-beach",
+      "title": "Large-format retail, West Palm Beach",
+      "status": "draft",
+      "clientCredit": "",
+      "clientCreditApproved": false,
+      "service": "structured-cabling-certification",
+      "summary": "Low-voltage rough-in for a large retail store, working under the integrator.",
+      "need": "The integrator needed local field labor for the rough-in phase.",
+      "role": "Subcontractor to the integrator for the rough-in phase.",
+      "work": ["Low-voltage rough-in"],
+      "handover": [],
+      "photos": [],
+      "ownerNotes": "Describe the rough-in phase only. Get the integrator's approval before publishing."
+    },
+    {
+      "slug": "office-intercom-access-control-miami",
+      "title": "Office intercom and access control, Miami",
+      "status": "draft",
+      "clientCredit": "",
+      "clientCreditApproved": false,
+      "service": "access-control-video-intercom",
+      "summary": "Coordination and wiring for an office intercom and access-control system.",
+      "need": "An office needed a controlled entrance and an intercom.",
+      "role": "Coordination and wiring. Programming and final commissioning are not part of this description.",
+      "work": ["Site coordination", "Intercom and access-control wiring"],
+      "handover": [],
+      "photos": [],
+      "ownerNotes": "Include only the BNS phase you can verify. State who handled programming and commissioning."
+    }
+  ]
+}
