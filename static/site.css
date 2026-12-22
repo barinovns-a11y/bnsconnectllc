@@ -304,7 +304,9 @@ tbody th[scope=row]{white-space:nowrap}.roles tbody th[scope=row]{white-space:no
 .sec.systems{padding-block:0 clamp(48px,6vw,76px)}.systems ul{margin-top:0}
 @media (max-width:900px){
   .asks .q{display:block}
-  .explore .plan{margin-inline:calc(50% - 50vw)}.explore .plan figcaption{padding-inline:18px}
+  .explore .plan{margin-inline:-10px}.explore .plan figcaption{padding-inline:10px}
   .fp text{font-size:29px}
 }
 .sec h2+.sheet{margin-top:30px}.case+p{margin-top:28px}.phead .draft{margin:0 0 16px}
+.trust a{display:inline-block;margin:0;padding:4px 0;font-size:1rem;color:var(--navy)}.trust .up{width:.8em;height:.8em;margin-left:3px;vertical-align:-.02em}
+.sec.projects{padding-top:0}.explore-in>*,.two>*{min-width:0}
