@@ -3,7 +3,7 @@
     {
       "name": "Panduit",
       "featured": true,
-      "status": "published",
+      "status": "hidden",
       "designation": "",
       "designationConfirmed": false,
       "artwork": "",
@@ -19,7 +19,7 @@
     {
       "name": "Ubiquiti",
       "featured": true,
-      "status": "published",
+      "status": "hidden",
       "designation": "",
       "designationConfirmed": false,
       "artwork": "",
