@@ -33,7 +33,7 @@ export function render({ site, brands, projects, photos, preview = false, optimi
     return (art[id] ? art[id]() : '') + tag;
   };
 
-  const nav = [['/#services', 'Services'], ['/projects/', 'Projects'], ['/partners/', 'For Partners'], ['/#certs', 'Verify Credentials'], ['/#contact', 'Contact']];
+  const nav = [['/#services', 'Services'], ['/projects/', 'Projects'], ['/partners/', 'For Partners'], ['/#certs', 'Verify Credentials'], ['/#contact', 'Contact']].filter(([h]) => h !== '/projects/' || shownProjects.length);
   const txt = (href, label) => `<a class="go" href="${href}">${label}${icon.up}</a>`;
   const credit = (id) => { const p = slots[id]; return p && p.approved && p.src && p.kind !== 'bns' ? (p.kind === 'illustrative' ? 'Illustrative image, not a BNS job.' : 'Stock photo, not a BNS job.') : ''; };
   const btn = (href, label, kind = 'pri', extra = '') => `<a class="btn ${kind}" href="${href}"${extra}>${label}</a>`;
@@ -86,13 +86,13 @@ ${body}
 <p>Low-voltage contractor in Fort Lauderdale, serving Broward, Miami-Dade and Palm Beach counties.</p>
 <p><a href="tel:${site.phone}">${site.phoneDisplay}</a><br><a href="mailto:${site.email}">${site.email}</a></p></div>
 <nav aria-label="Services"><h2>Services</h2><ul>${services.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul></nav>
-<nav aria-label="Company"><h2>Company</h2><ul><li><a href="/projects/">Projects</a></li><li><a href="/partners/">For Integrators, GCs &amp; MSPs</a></li><li><a href="/#homes-businesses">For Homes &amp; Businesses</a></li><li><a href="/request-a-quote/">Request a Quote</a></li><li><a href="/send-plans/">Send Plans for Bid</a></li></ul></nav>
+<nav aria-label="Company"><h2>Company</h2><ul>${shownProjects.length ? '<li><a href="/projects/">Projects</a></li>' : ''}<li><a href="/partners/">For Integrators, GCs &amp; MSPs</a></li><li><a href="/#homes-businesses">For Homes &amp; Businesses</a></li><li><a href="/request-a-quote/">Request a Quote</a></li><li><a href="/send-plans/">Send Plans for Bid</a></li></ul></nav>
 </div><div class="wrap foot-end"><p>© ${new Date().getFullYear()} BNS Connect LLC</p><p>Florida Limited Energy Contractor · <a href="${esc(site.licenseUrl)}" target="_blank" rel="noopener">ES12002664 ${icon.ext}<span class="vh">(verify license, opens in a new tab)</span></a></p><p>General Liability · Certificate of Insurance available on request.</p></div></footer>
 </body></html>`;
   }
 
   /* ---------- shared pieces ---------- */
-  const trust = `<p class="trust">Florida Limited Energy Contractor · ES12002664 <a href="${esc(site.licenseUrl)}" target="_blank" rel="noopener">Verify license ${icon.ext}<span class="vh">(opens in a new tab)</span></a></p>`;
+  const trust = `<p class="trust"><a href="${esc(site.licenseUrl)}" target="_blank" rel="noopener">Verify Florida license · ES12002664 ${icon.up}<span class="vh">(opens in a new tab)</span></a></p>`;
   const crumbs = (items) => `<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>${items.map(([h, l]) => `<li>${h ? `<a href="${h}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`}</li>`).join('')}</ol></nav>`;
   const brandMark = (b) => (b.artwork && b.artworkApproved ? `<img class="mark" src="${esc(safeUrl(b.artwork))}" alt="${esc(b.name)}" loading="lazy">` : `<span class="mark-text">${esc(b.name)}</span>`);
   const draft = (x) => (preview && x.status !== 'published' ? '<span class="draft">Draft, not public</span>' : '');
@@ -150,17 +150,17 @@ ${[['A-01', 'IDF 1, panel A, port 1', 'Room 101, jack 1', 'Cat6', '112 ft', 'Pas
 ${services.some((s) => credit(s.slug)) ? `<p class="credit">The camera, card reader, fiber cabinet and rack pictures are stock or illustrative images, not BNS jobs.</p>` : ''}
 <div class="also"><h3>Also available</h3><dl><div><dt>Site walks</dt><dd>We look at the space, existing cable and access before pricing.</dd></div><div><dt>Troubleshooting</dt><dd>Dead cameras, bad cable, weak Wi-Fi and broken fiber.</dd></div><div><dt>Remote smart hands</dt><dd>We’re on site while your engineer works remotely.</dd></div><div><dt>Rollout support</dt><dd>The same scope repeated across several South Florida locations.</dd></div></dl></div></div></section>
 
-<section class="sec tint${shownProjects.length ? '' : ' short'}" id="projects"><div class="wrap"><div class="sec-head"><h2>South Florida projects</h2><a href="/projects/">All projects</a></div>
-${shownProjects.length ? `<ul class="projs">${shownProjects.slice(0, 4).map(projCard).join('')}</ul>` : noProjects}</div></section>
-
-${explore}
-
-<section class="sec" id="homes-businesses"><div class="wrap two"><div><h2>For homes &amp; businesses</h2><p class="measure">You don’t need to know the name of the service. Tell us what isn’t working or what you want to add.</p><div class="acts">${btn('/request-a-quote/#photos', 'Describe it and add a photo')}</div></div>
-<ul class="asks">${requests.map(([q, s]) => `<li><a href="/services/${s}/"><span class="q">${q}</span><span class="to">${esc(svc[s].short)}</span></a></li>`).join('')}</ul></div></section>
+${shownProjects.length ? `<section class="sec projects" id="projects"><div class="wrap"><div class="sec-head"><h2>South Florida projects</h2><a href="/projects/">All projects</a></div>
+<ul class="projs">${shownProjects.slice(0, 4).map(projCard).join('')}</ul></div></section>` : ''}
 
 <section class="sec tint" id="partners"><div class="wrap two"><div><h2>For integrators, GCs &amp; MSPs</h2><p class="measure">Send us the drawings and the scope. We work as your local field crew, labor-only or with materials, and return the records you need for closeout.</p>
 <ul class="ticks"><li>Broward, Miami-Dade and Palm Beach counties</li><li>Work from your drawings, device lists and labeling standard</li><li>Your materials or ours</li><li>Photos, labels, test results and marked-up drawings, as scoped</li></ul>
 <div class="acts">${btn('/send-plans/', 'Send Plans for Bid')}${txt('/partners/', 'How we work with partners')}</div></div>${closeout}</div></section>
+
+<section class="sec" id="homes-businesses"><div class="wrap two"><div><h2>For homes &amp; businesses</h2><p class="measure">You don’t need to know the name of the service. Tell us what isn’t working or what you want to add.</p><div class="acts">${btn('/request-a-quote/#photos', 'Describe it and add a photo')}</div></div>
+<ul class="asks">${requests.map(([q, s]) => `<li><a href="/services/${s}/"><span class="q">${q}</span><span class="to">${esc(svc[s].short)}</span></a></li>`).join('')}</ul></div></section>
+
+${explore}
 
 <section class="sec" id="certs"><div class="wrap"><h2>Verify our credentials</h2><p class="measure">Each button opens the public record kept by the issuer.</p>
 <ul class="creds">${cred({ img: '/license-thumb.jpg', t: 'Florida Contractor License ES12002664', h: `${esc(site.holder)}, BNS Connect LLC`, by: 'Florida DBPR, Limited Energy Systems Specialist', v: 'August 31, 2028', u: site.licenseUrl, a: 'Verify Florida License' })}
