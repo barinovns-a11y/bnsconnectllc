@@ -1,3 +1,5 @@
+import { wifi, coverage } from './wifi.mjs';
+export { coverage };
 // Drawn illustrations. They stand in until an approved field photo is added in /admin,
 // and are always described as illustrations, never as BNS fieldwork.
 
@@ -163,19 +165,6 @@ export function access() {
   return svg('0 0 800 520', 'Illustration of a controlled door with a card reader, intercom station, door contact and controller, joined by cable above the ceiling', s);
 }
 
-export function wifi() {
-  let s = `<rect width="800" height="520" fill="${C.film}"/>`;
-  s += `<rect x="60" y="56" width="500" height="410" fill="${C.pale}"/><rect x="566" y="150" width="190" height="316" fill="#e6ece6"/>`;
-  const rings = (x, y, k) => [1, 2, 3].map((i) => `<circle cx="${x}" cy="${y}" r="${i * k}" fill="${C.teal}" opacity=".05"/><circle cx="${x}" cy="${y}" r="${i * k}" fill="none" stroke="${C.teal}" stroke-width="1.2" opacity=".5"/>`).join('');
-  s += rings(200, 170, 55) + rings(420, 340, 60) + rings(640, 300, 52);
-  s += `<g stroke="${C.line}" stroke-width="5" fill="none"><path d="M60 56H560V466H60z"/><path d="M310 56V150M310 220V266H60M310 266H380M450 266H560"/></g><path d="M560 303V387" stroke="${C.pale}" stroke-width="7"/>`;
-  s += `<rect x="86" y="386" width="70" height="56" rx="3" fill="${C.navy}"/><path d="M98 402h46M98 414h46M98 426h46" stroke="#7fb4c1" stroke-width="4"/>`;
-  s += `<g fill="none" stroke="${C.orange}" stroke-width="3"><path d="M121 386V170H176"/><path d="M156 414H420V364"/><path d="M156 426H640V324"/></g>`;
-  for (const [x, y] of [[200, 170], [420, 340], [640, 300]]) s += `<circle cx="${x}" cy="${y}" r="19" fill="#fff" stroke="${C.line}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="6" fill="none" stroke="${C.line}" stroke-width="2"/>`;
-  s += `<g fill="${C.navy}" font-size="18" font-weight="500"><text x="700" y="440" text-anchor="middle">Patio</text></g>`;
-  return svg('0 0 800 520', 'Illustrated floor plan with three wired Wi-Fi access points, including one covering the patio', s);
-}
-
 /* Signature: interactive floor plan */
 export function floorplan() {
   const W = C.white;
@@ -210,17 +199,6 @@ export function floorplan() {
   s += dev('rack', 195, 170, `<g ${st}><rect x="-12" y="-14" width="24" height="28"/><path d="M-12-5h24M-12 4h24M-6-9.500h1M-6 0h1M-6 9h1"/></g>`);
   s += dev('fiber', 172, 585, `<g ${st}><path d="M-15 6C-6 6-6-6 3-6h12M-15 0h8M-15-6h6M3 6h12"/></g>`);
   return `<svg class="fp" viewBox="0 0 1000 640" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-}
-
-/* Wi-Fi page toggle */
-export function coverage() {
-  const g = (id, pts) => `<g class="cov cov-${id}">` + pts.map(([x, y, k]) => `<circle cx="${x}" cy="${y}" r="${k}" fill="url(#cv)"/>`).join('') + pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="${C.navy}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6" fill="${C.orange}"/>`).join('') + `</g>`;
-  const s = `<defs><radialGradient id="cv"><stop offset="0" stop-color="${C.teal}" stop-opacity=".75"/><stop offset=".6" stop-color="${C.teal}" stop-opacity=".38"/><stop offset="1" stop-color="${C.teal}" stop-opacity="0"/></radialGradient></defs>
-  <rect width="900" height="520" fill="${C.film}"/><rect x="50" y="60" width="580" height="400" fill="${C.pale}"/><rect x="636" y="130" width="214" height="330" fill="#e3ebe3"/>`
-    + g('before', [[120, 390, 235]]) + g('after', [[190, 170, 195], [450, 350, 205], [690, 260, 185]])
-    + `<g fill="none" stroke="${C.line}" stroke-width="5"><path d="M50 60H630V270M630 370V460H50V60"/><path d="M330 60V160M330 230V290H50M330 290H400M480 290H630"/></g>
-  <g fill="${C.navy}" font-size="18" font-weight="500"><text x="78" y="100">Bedroom</text><text x="358" y="100">Living room</text><text x="180" y="430">Office</text><text x="500" y="430">Kitchen</text><text x="770" y="430">Patio</text></g>`;
-  return `<svg class="art" viewBox="0 0 900 520" role="img" aria-label="Illustrated floor plan comparing one access point in a corner with three placed access points" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 }
 
 /* Fiber page: annotated sample trace */
