@@ -1,0 +1,147 @@
+{
+    "slots":  [
+                  {
+                      "id":  "hero",
+                      "shot":  "Technician terminating a patch panel, or a finished rack. The original file, 2400 px wide or more.",
+                      "src":  "/uploads/work-patch-panel.jpg",
+                      "alt":  "Network rack with a labeled patch panel, two switches and yellow and blue network cables",
+                      "kind":  "bns",
+                      "approved":  true
+                  },
+                  {
+                      "id":  "security-cameras",
+                      "shot":  "Installed camera with the area it covers visible behind it: entrance, parking or loading dock.",
+                      "src":  "",
+                      "alt":  "",
+                      "kind":  "bns",
+                      "approved":  false
+                  },
+                  {
+                      "id":  "access-control-video-intercom",
+                      "shot":  "Reader or intercom station mounted beside a finished door. No visible codes.",
+                      "src":  "",
+                      "alt":  "",
+                      "kind":  "bns",
+                      "approved":  false
+                  },
+                  {
+                      "id":  "wifi-access-points-rf-surveys",
+                      "shot":  "Access point mounted on a ceiling or patio, with the room in view.",
+                      "src":  "",
+                      "alt":  "",
+                      "kind":  "bns",
+                      "approved":  false
+                  },
+                  {
+                      "id":  "structured-cabling-certification",
+                      "shot":  "Labeled patch panel or cable bundle on J-hooks before the ceiling closes.",
+                      "src":  "/uploads/work-blue-cable-wide.jpg",
+                      "alt":  "Blue network cables in strapped bundles terminated on the back of two patch panels",
+                      "kind":  "bns",
+                      "approved":  true
+                  },
+                  {
+                      "id":  "fiber-optic-installation-splicing-testing",
+                      "shot":  "Close-up of a splice tray or fiber enclosure after splicing.",
+                      "src":  "",
+                      "alt":  "",
+                      "kind":  "bns",
+                      "approved":  false
+                  },
+                  {
+                      "id":  "fiber-optic-installation-splicing-testing-page",
+                      "shot":  "Close-up of BNS fiber work for the top of the fiber page.",
+                      "src":  "/uploads/fiber-housing-detail.jpg",
+                      "alt":  "Colored fibers coiled on a routing guide and terminated in three blue LC connectors",
+                      "kind":  "bns",
+                      "approved":  true
+                  },
+                  {
+                      "id":  "network-racks-mdf-idf",
+                      "shot":  "Finished wall-mounted rack, front view, labels readable. No IP addresses.",
+                      "src":  "/uploads/work-rack-wide.jpg",
+                      "alt":  "Network cabinet with network equipment, patch panels and white patch cords",
+                      "kind":  "bns",
+                      "approved":  true
+                  },
+                  {
+                      "id":  "about",
+                      "shot":  "Owner on a job site, working.",
+                      "src":  "",
+                      "alt":  "",
+                      "kind":  "bns",
+                      "approved":  false
+                  }
+              ],
+    "heroSlides":  [
+                       {
+                           "label":  "Labeled patch panel",
+                           "src":  "/uploads/work-patch-panel.jpg",
+                           "alt":  "Network rack with a labeled patch panel above, two switches below and yellow and blue network cables",
+                           "kind":  "bns",
+                           "approved":  true
+                       },
+                       {
+                           "label":  "Cable management",
+                           "src":  "/uploads/work-blue-cable.jpg",
+                           "alt":  "Blue network cables in strapped bundles terminated on the back of two patch panels",
+                           "kind":  "bns",
+                           "approved":  true
+                       },
+                       {
+                           "label":  "Fiber termination",
+                           "src":  "/uploads/fiber-housing-lc.jpg",
+                           "alt":  "Open fiber housing: colored fibers coiled on a routing guide and terminated in three blue LC connectors",
+                           "kind":  "bns",
+                           "approved":  true
+                       },
+                       {
+                           "label":  "Rack cabling",
+                           "src":  "/uploads/work-rack-cabling.jpg",
+                           "alt":  "White patch cords in strapped bundles running into angled patch panels and a vertical cable manager",
+                           "kind":  "bns",
+                           "approved":  true
+                       },
+                       {
+                           "label":  "Security cameras",
+                           "src":  "/uploads/work-cameras.jpg",
+                           "alt":  "White cameras mounted above the service bays of an auto shop, with a ladder at one of them",
+                           "kind":  "bns",
+                           "approved":  true
+                       },
+                       {
+                           "label":  "Solar camera",
+                           "src":  "/uploads/work-solar.jpg",
+                           "alt":  "Security camera, equipment box and solar panel mounted on a pole above a wall",
+                           "kind":  "bns",
+                           "approved":  true
+                       },
+                       {
+                           "label":  "Wall-mounted rack",
+                           "src":  "/uploads/work-wall-rack.jpg",
+                           "alt":  "Open wall-mounted cabinet with white patch cords looped evenly from a patch panel to a switch",
+                           "kind":  "bns",
+                           "approved":  true
+                       },
+                       {
+                           "label":  "Network rack",
+                           "src":  "/uploads/work-rack.jpg",
+                           "alt":  "Open network cabinet with network equipment, patch panels and white patch cords",
+                           "kind":  "bns",
+                           "approved":  true
+                       },
+                       {
+                           "label":  "Overhead work",
+                           "src":  "/uploads/work-ceiling.jpg",
+                           "alt":  "Worker on a scissor lift under the open ceiling of a building under construction",
+                           "kind":  "bns",
+                           "approved":  true
+                       }
+                   ],
+    "beforeAfter":  {
+                        "before":  "",
+                        "after":  "",
+                        "caption":  "",
+                        "approved":  false
+                    }
+}

@@ -1,0 +1,134 @@
+backend:
+  name: github
+  repo: barinovns-a11y/bnsconnectllc
+  branch: main
+media_folder: static/uploads
+public_folder: /uploads
+site_url: https://www.bnsconnectllc.com
+
+collections:
+  - name: content
+    label: Website content
+    files:
+      - name: projects
+        label: Projects
+        file: content/projects.json
+        fields:
+          - name: projects
+            label: Projects
+            label_singular: Project
+            widget: list
+            summary: "{{title}} ({{status}})"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: slug, label: Web address, widget: string, hint: "Lowercase words joined by hyphens. Don't change it after publishing.", pattern: ['^[a-z0-9-]+$', "Use lowercase letters, numbers and hyphens"] }
+              - { name: status, label: Status, widget: select, options: [draft, published], default: draft, hint: "Publish only finished BNS work. Bids and proposals stay in draft." }
+              - name: service
+                label: Main service
+                widget: select
+                options: &services
+                  - { label: Security cameras, value: security-cameras }
+                  - { label: Access control and intercom, value: access-control-video-intercom }
+                  - { label: Wi-Fi and site surveys, value: wifi-access-points-rf-surveys }
+                  - { label: Structured cabling, value: structured-cabling-certification }
+                  - { label: Fiber optics, value: fiber-optic-installation-splicing-testing }
+                  - { label: Racks and cleanup, value: network-racks-mdf-idf }
+              - { name: summary, label: One-sentence summary, widget: text }
+              - { name: need, label: What the customer needed, widget: text }
+              - { name: role, label: BNS's role, widget: text }
+              - { name: work, label: Work performed, widget: list, required: false }
+              - { name: handover, label: What was handed over, widget: list, required: false }
+              - { name: clientCredit, label: Client name, widget: string, required: false }
+              - { name: clientCreditApproved, label: Client approved being named, widget: boolean, default: false, required: false }
+              - name: photos
+                label: Photos
+                label_singular: Photo
+                widget: list
+                required: false
+                max: 4
+                fields:
+                  - { name: src, label: Photo, widget: image }
+                  - { name: alt, label: Describe the photo for people who can't see it, widget: string }
+                  - { name: caption, label: Caption, widget: string }
+                  - { name: approved, label: "Approved: real BNS work, client agreed, no codes, IP addresses or faces without permission", widget: boolean, default: false, required: false }
+              - { name: ownerNotes, label: Private notes, widget: text, required: false, hint: "Shown in the owner preview, not on the public site. The GitHub repository is public, so leave out confidential details." }
+      - name: brands
+        label: Manufacturer brands
+        file: content/brands.json
+        fields:
+          - name: brands
+            label: Brands
+            label_singular: Brand
+            widget: list
+            summary: "{{name}} ({{status}})"
+            fields:
+              - { name: name, label: Manufacturer, widget: string }
+              - { name: status, label: Status, widget: select, options: [hidden, draft, published], default: draft, hint: "Publish after confirming field experience with the equipment." }
+              - { name: featured, label: Show on the homepage, widget: boolean, default: false, required: false }
+              - { name: designation, label: Exact partner designation, widget: string, required: false }
+              - { name: designationConfirmed, label: Designation confirmed in the partner account, widget: boolean, default: false, required: false }
+              - { name: artwork, label: Approved artwork, widget: image, required: false }
+              - { name: artworkApproved, label: Manufacturer allows BNS to use this artwork, widget: boolean, default: false, required: false }
+              - { name: copy, label: Homepage text, widget: text, required: false }
+              - { name: link, label: Homepage link, widget: string, required: false }
+              - { name: linkLabel, label: Homepage link text, widget: string, required: false }
+              - name: services
+                label: Service pages
+                label_singular: Service page
+                widget: list
+                fields:
+                  - { name: service, label: Service, widget: select, options: *services }
+                  - { name: work, label: What BNS does with this brand, widget: string }
+      - name: photos
+        label: Page photos
+        file: content/photos.json
+        fields:
+          - name: slots
+            label: Photo slots
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: "{{id}}"
+            fields:
+              - { name: id, label: Slot, widget: string, readonly: true }
+              - { name: shot, label: Photo needed, widget: text, readonly: true }
+              - { name: src, label: Photo, widget: image, required: false }
+              - { name: alt, label: Describe the photo for people who can't see it, widget: string, required: false }
+              - { name: kind, label: Where the picture comes from, widget: select, options: [{ label: BNS job, value: bns }, { label: Licensed stock photo, value: stock }, { label: Illustration or AI image, value: illustrative }], default: bns, hint: "Stock and illustrative pictures are labeled on the site." }
+              - { name: approved, label: "Approved: rights confirmed, client agreed, no sensitive details", widget: boolean, default: false, required: false }
+          - name: heroSlides
+            label: First screen slider
+            label_singular: Slide
+            widget: list
+            required: false
+            max: 14
+            summary: "{{label}}"
+            fields:
+              - { name: label, label: Short label, widget: string }
+              - { name: src, label: "Photo, close to square", widget: image }
+              - { name: alt, label: Describe the photo for people who can't see it, widget: string }
+              - { name: kind, label: Where the picture comes from, widget: select, options: [{ label: BNS job, value: bns }, { label: Licensed stock photo, value: stock }, { label: Illustration or AI image, value: illustrative }], default: bns }
+              - { name: approved, label: "Approved: rights confirmed, client agreed", widget: boolean, default: false, required: false }
+          - name: beforeAfter
+            label: Rack before and after
+            widget: object
+            fields:
+              - { name: before, label: Before, widget: image, required: false }
+              - { name: after, label: "After, same position", widget: image, required: false }
+              - { name: caption, label: Caption, widget: string, required: false }
+              - { name: approved, label: Same rack and approved for use, widget: boolean, default: false, required: false }
+      - name: site
+        label: Contact and links
+        file: content/site.json
+        fields:
+          - { name: url, label: Website address, widget: string }
+          - { name: phone, label: Phone for dialing, widget: string }
+          - { name: phoneDisplay, label: Phone as shown, widget: string }
+          - { name: email, label: Email, widget: string }
+          - { name: holder, label: Credential holder, widget: string }
+          - { name: licenseUrl, label: Florida license link, widget: string }
+          - { name: bicsiUrl, label: BICSI link, widget: string }
+          - { name: foaUrl, label: FOA link, widget: string }
+          - { name: vercelAnalytics, label: Vercel Web Analytics is enabled, widget: boolean, required: false }
+          - { name: ga4Id, label: Google Analytics ID, widget: string, required: false, hint: "Looks like G-XXXXXXX" }
