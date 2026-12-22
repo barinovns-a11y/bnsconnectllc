@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Local build</title><pre id="o">Building…</pre>
+<script type="module">
+const o = document.getElementById('o'), t = Date.now();
+try {
+  const { render } = await import('/_src/build/render.mjs?t=' + t);
+  const c = {};
+  for (const n of ['site', 'brands', 'projects', 'photos']) c[n] = await (await fetch(`/_src/content/${n}.json?t=${t}`)).json();
+  let count = 0;
+  for (const [dir, preview] of [['dist', false], ['dist-preview', true]]) {
+    for (const [p, body] of Object.entries(render({ ...c, preview }))) {
+      const r = await fetch(`/_write?dir=${dir}&path=${encodeURIComponent(p)}`, { method: 'POST', body });
+      if (!r.ok) throw new Error(p + ' ' + r.status); count++;
+    }
+  }
+  o.textContent = 'BUILD OK ' + count;
+} catch (e) { o.textContent = 'BUILD FAILED ' + e.stack; }
+</script>
