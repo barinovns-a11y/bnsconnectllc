@@ -9,11 +9,58 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
   }
 
+  // Hero slider: about one photo per second until the visitor takes over
+  const show = $('[data-slides]');
+  if (show) {
+    const STEP = 1200, items = $$('.slide', show), nav = $('.slide-nav', show), play = $('[data-play]', show);
+    let at = 0, timer = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, held = false, seen = true, ready = false;
+    const go = (n) => {
+      const to = (n + items.length) % items.length; if (to === at) return;
+      items.forEach((s, i) => { s.classList.toggle('was', i === at); s.classList.toggle('on', i === to); i === to ? s.removeAttribute('aria-hidden') : s.setAttribute('aria-hidden', 'true'); });
+      at = to;
+    };
+    const sync = () => {
+      clearInterval(timer); timer = 0;
+      if (playing && ready && seen && !held && !document.hidden) timer = setInterval(() => go(at + 1), STEP);
+      show.classList.toggle('paused', !playing);
+      play.setAttribute('aria-label', playing ? 'Pause photos' : 'Play photos');
+      show.setAttribute('aria-live', playing ? 'off' : 'polite');
+    };
+    const take = (n) => { playing = false; sync(); go(n); };
+    $('[data-prev]', show).addEventListener('click', () => take(at - 1));
+    $('[data-next]', show).addEventListener('click', () => take(at + 1));
+    play.addEventListener('click', () => { playing = !playing; sync(); });
+    show.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') take(at - 1); else if (e.key === 'ArrowRight') take(at + 1); else return; e.preventDefault(); });
+    if (matchMedia('(hover: hover)').matches) {
+      show.addEventListener('pointerenter', () => { held = true; sync(); });
+      show.addEventListener('pointerleave', () => { held = false; sync(); });
+    }
+    let x0 = null, y0 = 0;
+    show.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+    show.addEventListener('touchend', (e) => {
+      if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(t.clientY - y0) * 1.5) take(at + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver((e) => { seen = e[0].isIntersecting; sync(); }, { threshold: 0.2 }).observe(show);
+    nav.hidden = false; sync();
+    // The other photos load after the page itself, then the rotation starts
+    const load = () => Promise.all($$('img[data-src]', show).map((im) => { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; return im.decode().catch(() => {}); })).then(() => { ready = true; sync(); });
+    document.readyState === 'complete' ? load() : addEventListener('load', load);
+  }
+
   // License enlargement
   const lic = $('[data-lic]'), box = $('.licbox');
   if (lic && box) {
     lic.addEventListener('click', () => box.showModal());
     box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  }
+
+  // Sample drawings
+  const dbox = $('.dwgbox');
+  if (dbox) {
+    $$('[data-dwg]').forEach((b) => b.addEventListener('click', () => { $('.scroll', dbox).replaceChildren($('svg', b).cloneNode(true)); dbox.showModal(); }));
+    dbox.addEventListener('click', (e) => { if (e.target === dbox) dbox.close(); });
   }
 
   // Explore the installation
@@ -67,7 +114,7 @@
     const set = () => {
       const v = $('input:checked', cov).value;
       $('[data-cov-view]').dataset.covView = v;
-      $('[data-covtext]').textContent = v === 'before' ? 'One access point in the office. The patio and living room are at the edge of its range.' : 'Three wired access points: bedroom, living area and patio. Each covers a smaller space.';
+      $('[data-covtext]').textContent = v === 'before' ? 'One access point in the office corner. The living room, most of the kitchen and the patio fall below the target.' : 'Three wired access points: bedroom, living room and patio. Every room and the whole patio meet the target.';
     };
     cov.addEventListener('change', set); set();
   }

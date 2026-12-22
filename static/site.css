@@ -234,7 +234,7 @@ input[type=file]::file-selector-button{font:600 1rem var(--text);background:var(
 .hero-text{display:block;padding:40px 0;min-height:0}.hero h1{padding:0;max-width:9em;text-wrap:wrap}.hero h1 span{white-space:nowrap}
 .hero .lead{margin:24px 0 0}.hero .acts{margin-top:32px}
 .hero-pic{align-self:stretch;min-height:520px}
-.hero-pic>.photo{object-position:50% 100%}
+
 .trust{margin-top:36px;color:var(--soft)}.trust a{font-weight:500}
 
 /* calmer sections */
@@ -310,3 +310,34 @@ tbody th[scope=row]{white-space:nowrap}.roles tbody th[scope=row]{white-space:no
 .sec h2+.sheet{margin-top:30px}.case+p{margin-top:28px}.phead .draft{margin:0 0 16px}
 .trust a{display:inline-block;margin:0;padding:4px 0;font-size:1rem;color:var(--navy)}.trust .up{width:.8em;height:.8em;margin-left:3px;vertical-align:-.02em}
 .sec.projects{padding-top:0}.explore-in>*,.two>*{min-width:0}
+/* hero slider */
+.slides,.slide{position:absolute;inset:0}.slide{opacity:0;z-index:0}
+.slide .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .photo[src*="fiber-housing"]{object-position:50% 100%}
+.slide.was{opacity:1;z-index:1}.slide.on{opacity:1;z-index:2;transition:opacity .35s ease}
+.slide figcaption{position:absolute;left:0;bottom:0;margin:0;padding:9px 16px;min-height:44px;background:var(--page);color:var(--soft);font-size:1rem;line-height:26px;white-space:nowrap}
+.slide figcaption b{font-weight:500;color:var(--navy);margin-right:8px}
+.slide-nav{position:absolute;right:0;bottom:0;z-index:3;display:flex;background:var(--page)}.slide-nav[hidden]{display:none}
+.slide-nav button{width:44px;height:44px;border:0;background:none;color:var(--navy);cursor:pointer;display:grid;place-items:center;padding:0;transition:background-color .15s ease}
+.slide-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.slide-nav button:active{background:var(--line)}.slide-nav button:focus-visible{outline-offset:-3px}
+.slides .ic-play,.slides.paused .ic-pause{display:none}.slides.paused .ic-play{display:inline}
+@media (hover:hover) and (pointer:fine){.slide-nav button:hover{background:var(--film)}}
+@media (max-width:560px){.slide figcaption{padding-inline:12px;font-size:.95rem}}
+/* sample drawings */
+.dwg{width:100%;height:auto;background:#fff}.dwg text{font-family:var(--text)}
+.dwgs{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:34px}
+.dwg-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left;font:500 1rem var(--text);color:var(--navy)}
+.dwg-open .dwg{border:1px solid var(--line)}
+.dwg-open span{display:inline-block;margin-top:12px;text-decoration:underline #9fb0b8 1px;text-underline-offset:5px}
+.dwgbox{width:min(1500px,96vw);max-width:none}.dwgbox .dwg{min-width:1100px}
+#drawings .credit{margin-top:24px}
+@media (max-width:900px){.dwgs{grid-template-columns:1fr}}
+
+/* solar cameras */
+.solar .pic{aspect-ratio:1/1}.solar h3{margin-top:28px}.solar .ticks{margin-top:8px}
+@media (max-width:900px){.solar .pic{aspect-ratio:5/4}}
+
+/* calculated Wi-Fi drawings */
+.art-wifi text{font-family:var(--text)}
+@media (max-width:560px){.art-wifi text{font-size:25px}.art-wifi .wf-ch{display:none}}
